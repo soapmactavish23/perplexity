@@ -13,6 +13,12 @@ llm = ChatOllama(model="llama3.1:8b-instruct-q4_K_S")
 reasoning_llm = ChatOllama(model="deepseek-r1:8b")
 
 # NÓS
+def build_first_queries(state: ReportState):
+    user_input = state.user_input
+
+    prompt = build_queries.format(user_input=user_input)
+
+    return {""}
 
 # EDGES
 builder = StateGraph(ReportState)
